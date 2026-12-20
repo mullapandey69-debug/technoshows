@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+/* Seasonal Christmas Edition theme; scoped under html.xmas, remove that class to revert. */
+@import "./christmas.css";
 
 @custom-variant dark (&:is(.dark *));
 
