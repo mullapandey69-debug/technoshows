@@ -1,6 +1,6 @@
-# Welcome to your Lovable project
+# Welcome to Bytes Music Presents Technoshows
 
-This project was built with [Lovable](https://lovable.dev).
+This project link [TechnoShows](https://technoshows.netlify.app/).
 
 ## Build with Lovable
 
