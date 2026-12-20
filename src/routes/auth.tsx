@@ -4,6 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/use-auth";
 import { Logo, btn } from "@/components/ui-kit";
+import { LightStrand } from "@/components/christmas";
+import { SEASONAL_THEME } from "@/lib/season";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -45,7 +47,8 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 pt-16">
-      <div className="w-full max-w-sm rounded-2xl border bg-card p-8 shadow-card">
+      <div className="xmas-card w-full max-w-sm rounded-2xl border bg-card p-8 shadow-card">
+        {SEASONAL_THEME === "christmas" && <LightStrand count={7} className="absolute inset-x-0 -top-8 h-[30px]" />}
         <Logo />
         <h1 className="mt-6 text-2xl font-bold">{mode === "in" ? "Welcome back" : "Create your account"}</h1>
         <p className="mt-1 text-sm text-muted-foreground">Save your watchlist and pick up where you left off.</p>

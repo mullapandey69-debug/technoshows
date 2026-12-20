@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/ui-kit";
+import { ChristmasDecor, FooterScene } from "@/components/christmas";
+import { SEASONAL_THEME } from "@/lib/season";
 
 function NotFoundComponent() {
   return (
@@ -57,7 +59,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "TechnoShows: discover, track and watch TV shows." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#141416" },
+      { name: "theme-color", content: SEASONAL_THEME === "christmas" ? "#0f2a1f" : "#141416" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -76,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" {...(SEASONAL_THEME ? { "data-theme": SEASONAL_THEME } : {})}>
       <head>
         <HeadContent />
       </head>
@@ -93,11 +95,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <ChristmasDecor />
         <Header />
         <main className="min-h-screen">
           <Outlet />
         </main>
-        <footer className="mt-20 border-t px-4 py-8 text-center text-xs text-muted-foreground md:px-10">
+        <FooterScene />
+        <footer className={`${SEASONAL_THEME ? "" : "mt-20 "}border-t px-4 py-8 text-center text-xs text-muted-foreground md:px-10`}>
+          {SEASONAL_THEME === "christmas" && <p className="mb-2 text-sm font-semibold text-foreground">Merry Christmas from all of us at TechnoShows</p>}
           TechnoShows · Show data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
         </footer>
       </AuthProvider>
