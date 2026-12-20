@@ -32,12 +32,20 @@ function MoviePage() {
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  if (!data.ok) return <div className="px-4 pt-32"><DataNotice reason={data.reason} /></div>;
-
-  const movie = data.movie;
+  // All hooks must run on every render, so derive values null-safely here and
+  // only branch to the error notice after the last hook has been called.
+  const movie = data.ok ? data.movie : null;
   const selectedProvider = providers.find((provider) => provider.id === providerId) ?? providers[0] ?? null;
-  const url = selectedProvider?.buildEmbedUrl(movie.id, 0, 1, "movie", "eng") ?? null;
+  const url = movie ? selectedProvider?.buildEmbedUrl(movie.id, 0, 1, "movie", "eng") ?? null : null;
   const valid = url ? isSafeEmbedUrl(url) : false;
+
+  useEffect(() => {
+    if (!url || !valid || loaded || failed) return;
+    const timeout = window.setTimeout(() => setFailed(true), 25000);
+    return () => window.clearTimeout(timeout);
+  }, [url, valid, loaded, failed, attempt]);
+
+  if (!data.ok || !movie) return <div className="px-4 pt-32"><DataNotice reason={data.ok ? "error" : data.reason} /></div>;
 
   const changeProvider = (nextProviderId: string) => {
     setProviderId(nextProviderId);
@@ -50,12 +58,6 @@ function MoviePage() {
     setFailed(false);
     setAttempt((value) => value + 1);
   };
-
-  useEffect(() => {
-    if (!url || !valid || loaded || failed) return;
-    const timeout = window.setTimeout(() => setFailed(true), 25000);
-    return () => window.clearTimeout(timeout);
-  }, [url, valid, loaded, failed, attempt]);
 
   return (
     <main className="mx-auto max-w-[1400px] px-4 pt-24 md:px-10">

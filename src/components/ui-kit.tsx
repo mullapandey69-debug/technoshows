@@ -122,8 +122,8 @@ export function DataNotice({ reason }: { reason: TmdbFailure }) {
       <KeyRound className="mx-auto h-8 w-8 text-primary" />
       <h2 className="mt-4 text-xl font-semibold">{m.title}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{m.body}</p>
-      {(reason === "not_configured" || reason === "bad_key") && <Link to="/setup" className={`${btn.primary} mt-6`}>View setup guide</Link>}
-      {reason === "not_found" && <Link to="/" className={`${btn.ghost} mt-6`}>Back home</Link>}
+      {/* There is no /setup route; send people home instead of to a dead link. */}
+      {(reason === "not_found" || reason === "not_configured" || reason === "bad_key") && <Link to="/" className={`${btn.ghost} mt-6`}>Back home</Link>}
     </div>
   );
 }
