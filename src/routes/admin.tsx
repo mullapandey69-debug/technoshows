@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { btn, Logo } from "@/components/ui-kit";
-
-const ADMIN_EMAIL = "technoproboizz@gmail.com";
+import { isAdminUser } from "@/lib/admin";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin — TechnoShows" }] }),
@@ -14,7 +13,7 @@ export const Route = createFileRoute("/admin")({
 function AdminPage() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = user?.email?.trim().toLowerCase() === ADMIN_EMAIL;
+  const isAdmin = isAdminUser(user);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);

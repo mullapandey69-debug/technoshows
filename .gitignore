@@ -16,6 +16,11 @@ dist-ssr
 .nitro
 *.local
 
+# Environment files: never commit secrets. .env currently holds only publishable
+# Supabase values that Lovable manages; every other env file stays untracked.
+.env.*
+!.env.example
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

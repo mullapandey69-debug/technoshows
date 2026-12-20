@@ -1,3 +1,17 @@
 [build]
   command = "bun run build"
   publish = "dist"
+
+# Baseline security headers for every response.
+# Deliberately NOT included: a Content-Security-Policy. A useful CSP has to list
+# every origin the player may frame or load, so it should be added once the
+# playback sources are settled (try Content-Security-Policy-Report-Only first).
+# Permissions-Policy leaves fullscreen and autoplay alone so the player keeps working.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

@@ -191,7 +191,7 @@ function Player({ id, season, episode, still, available, loading }: { id: number
   if (loading) overlay = <div className="skeleton absolute inset-0" />;
   else if (!selectedProvider) overlay = (
     <Notice icon={<PlugZap className="h-8 w-8 text-primary" />} title="No video provider connected"
-      body="Episode details are live, but playback needs an authorized embedding provider. Once one is connected, episodes will play right here." link />
+      body="Episode details are live, but playback needs an authorized embedding provider. Once one is connected, episodes will play right here." />
   );
   else if (!available) overlay = <Notice title="Episode unavailable" body="This episode hasn't aired yet or isn't listed for this season." />;
   else if (!valid) overlay = <Notice title="Invalid player link" body="The provider returned an unusable link for this episode." />;
@@ -231,13 +231,12 @@ function Player({ id, season, episode, still, available, loading }: { id: number
   );
 }
 
-function Notice({ icon, title, body, link }: { icon?: React.ReactNode; title: string; body: string; link?: boolean }) {
+function Notice({ icon, title, body }: { icon?: React.ReactNode; title: string; body: string }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center bg-player/70 p-6 text-center">
       {icon}
       <h3 className="mt-3 text-lg font-semibold md:text-xl">{title}</h3>
       <p className="mt-2 max-w-md text-sm text-muted-foreground">{body}</p>
-      {link && <Link to="/setup" className="mt-4 text-sm font-semibold text-primary hover:underline">How to connect a provider</Link>}
     </div>
   );
 }
