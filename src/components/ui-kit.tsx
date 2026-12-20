@@ -5,8 +5,6 @@ import mark from "@/assets/mark.png";
 import { img, year, type Show, type TmdbFailure } from "@/lib/tmdb-types";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
-import { SantaHat } from "@/components/christmas";
-import { SEASONAL_THEME } from "@/lib/season";
 
 export const btn = {
   primary: "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110 shadow-glow disabled:opacity-50",
@@ -17,10 +15,7 @@ export const btn = {
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2" aria-label="TechnoShows home">
-      <span className="relative inline-flex">
-        <img src={mark} alt="" width={28} height={28} className="h-7 w-7" />
-        {SEASONAL_THEME === "christmas" && <SantaHat className="pointer-events-none absolute -left-1.5 -top-2.5 h-4 w-4 -rotate-12" />}
-      </span>
+      <img src={mark} alt="" width={28} height={28} className="h-7 w-7" />
       <span className="font-display text-lg font-bold tracking-tight">Techno<span className="text-primary">Shows</span></span>
     </Link>
   );
@@ -37,7 +32,7 @@ export function Header() {
   const nav = [{ to: "/", label: "Home" }, { to: "/search", label: "Browse" }, { to: "/my-list", label: "My List" }] as const;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-all duration-300 ${scrolled || open ? "bg-transparent" : "bg-transparent"}`}>
-      <div className="xmas-header-pill mx-auto flex h-16 max-w-[1460px] items-center gap-6 rounded-full border border-white/15 bg-white/[0.07] px-4 shadow-[0_14px_45px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl md:px-8">
+      <div className="mx-auto flex h-16 max-w-[1460px] items-center gap-6 rounded-full border border-white/15 bg-white/[0.07] px-4 shadow-[0_14px_45px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl md:px-8">
         <Logo />
         <nav className="hidden gap-6 text-sm md:flex">
           {nav.map((n) => (
