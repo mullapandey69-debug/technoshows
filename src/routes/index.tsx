@@ -7,7 +7,6 @@ import { Row, RowSkeleton, Rating, DataNotice, btn } from "@/components/ui-kit";
 import { useProgress } from "@/lib/library";
 import { useAuth } from "@/hooks/use-auth";
 import { HomepagePopup } from "@/components/homepage-popup";
-import { HeroDecor } from "@/components/christmas";
 
 const homeQuery = queryOptions({ queryKey: ["home"], queryFn: () => getHome(), staleTime: 10 * 60_000 });
 
@@ -73,7 +72,6 @@ function Home() {
         <section className="relative h-[78vh] min-h-[520px] w-full overflow-hidden">
           <img src={img(hero.backdrop_path, "original") ?? ""} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="bg-hero-fade absolute inset-0" />
-          <HeroDecor />
           <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-end px-4 pb-16 md:px-10 md:pb-24">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">#1 Trending this week</p>
             <h1 className="mt-3 max-w-2xl text-4xl font-extrabold md:text-6xl">{hero.name}</h1>
