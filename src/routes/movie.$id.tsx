@@ -27,7 +27,7 @@ export const Route = createFileRoute("/movie/$id")({
 
 function MoviePage() {
   const data = Route.useLoaderData();
-  const [providerId, setProviderId] = useState("vidrift");
+  const [providerId, setProviderId] = useState("bingeapi");
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -95,7 +95,6 @@ function MoviePage() {
             src={url}
             title={`Watch ${movie.title}`}
             className="absolute inset-0 h-full w-full"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
             allowFullScreen
             referrerPolicy="origin"
@@ -131,7 +130,7 @@ function MoviePage() {
           ><Maximize className="h-4 w-4" /></button>
         )}
       </section>
-      <p className="mt-3 text-xs text-muted-foreground">Choose Server 1, Server 2 or Server 3 if a movie does not play. Availability depends on the selected server.</p>
+      <p className="mt-3 text-xs text-muted-foreground">Choose another server if playback is unavailable. Availability depends on the selected server.</p>
     </main>
   );
 }

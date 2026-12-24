@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/ui-kit";
+import { ChristmasDecor } from "@/components/christmas";
+import { SEASONAL_THEME } from "@/lib/season";
 
 function NotFoundComponent() {
   return (
@@ -76,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" data-theme={SEASONAL_THEME ?? undefined}>
       <head>
         <HeadContent />
       </head>
@@ -93,11 +95,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <ChristmasDecor />
         <Header />
-        <main className="min-h-screen">
+        <main className="relative z-[2] min-h-screen">
           <Outlet />
         </main>
-        <footer className="mt-20 border-t px-4 py-8 text-center text-xs text-muted-foreground md:px-10">
+        <footer className="relative z-[2] mt-20 border-t px-4 py-8 text-center text-xs text-muted-foreground md:px-10">
           TechnoShows · Show data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
         </footer>
       </AuthProvider>

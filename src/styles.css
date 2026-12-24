@@ -175,3 +175,150 @@ button, a {
 @media (max-width: 640px) {
   body { background-attachment: scroll; }
 }
+
+
+/* ==========================================================================
+   Christmas Edition
+   Everything below is scoped to html[data-theme="christmas"], which is set in
+   __root.tsx from SEASONAL_THEME (src/lib/season.ts). The base theme above is
+   untouched, so switching the constant to null restores the normal look.
+   ========================================================================== */
+
+html[data-theme="christmas"] {
+  --background: oklch(0.15 0.035 160);
+  --foreground: oklch(0.97 0.012 100);
+  --card: oklch(0.2 0.045 160);
+  --card-foreground: oklch(0.97 0.012 100);
+  --popover: oklch(0.19 0.045 160);
+  --popover-foreground: oklch(0.97 0.012 100);
+  --primary: oklch(0.58 0.23 25);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.27 0.05 160);
+  --secondary-foreground: oklch(0.97 0.012 100);
+  --muted: oklch(0.23 0.045 160);
+  --muted-foreground: oklch(0.77 0.03 150);
+  --accent: oklch(0.32 0.065 160);
+  --accent-foreground: oklch(0.98 0.01 100);
+  --border: oklch(0.95 0.04 95 / 13%);
+  --input: oklch(0.95 0.04 95 / 15%);
+  --ring: oklch(0.84 0.15 88);
+  --gold: oklch(0.86 0.15 88);
+  --gradient-hero:
+    linear-gradient(90deg, oklch(0.15 0.035 160) 0%, oklch(0.15 0.035 160 / 82%) 35%, transparent 75%),
+    linear-gradient(0deg, oklch(0.15 0.035 160) 0%, transparent 45%);
+  --gradient-page: radial-gradient(1200px 600px at 50% -10%, oklch(0.78 0.14 85 / 12%), transparent 70%);
+  --shadow-glow: 0 0 0 1px oklch(0.84 0.15 88 / 35%), 0 10px 40px -10px oklch(0.58 0.23 25 / 60%);
+  --glass-fill: oklch(0.97 0.03 150 / 7%);
+  --glass-fill-strong: oklch(0.97 0.03 150 / 11%);
+  --glass-edge: oklch(0.95 0.05 100 / 18%);
+  --glass-highlight: oklch(0.98 0.04 100 / 24%);
+}
+
+html[data-theme="christmas"] body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(900px 520px at 4% -4%, oklch(0.5 0.2 25 / 22%), transparent 65%),
+    radial-gradient(800px 560px at 96% 18%, oklch(0.78 0.14 85 / 12%), transparent 68%),
+    radial-gradient(1100px 700px at 50% 108%, oklch(0.5 0.12 170 / 24%), transparent 70%),
+    radial-gradient(700px 500px at 80% 62%, oklch(0.8 0.06 230 / 8%), transparent 70%),
+    linear-gradient(180deg, oklch(0.17 0.045 160), oklch(0.13 0.03 165));
+  background-attachment: fixed;
+}
+
+@media (max-width: 640px) {
+  html[data-theme="christmas"] body { background-attachment: scroll; }
+}
+
+html[data-theme="christmas"] ::selection {
+  background: oklch(0.58 0.23 25);
+  color: #fff;
+}
+
+/* Buttons and active pills: festive red with a warm gold edge. */
+html[data-theme="christmas"] .bg-primary {
+  background-image: linear-gradient(135deg, oklch(0.64 0.24 27), oklch(0.5 0.22 22));
+}
+html[data-theme="christmas"] .bg-secondary\/80:hover,
+html[data-theme="christmas"] .hover\:bg-accent:hover {
+  background-color: oklch(0.95 0.06 160 / 16%);
+}
+
+/* Header pill: frosted glass lit by red on one side and green on the other. */
+html[data-theme="christmas"] .xmas-header-pill {
+  border-color: oklch(0.9 0.08 95 / 28%);
+  background-image: linear-gradient(90deg, oklch(0.55 0.22 25 / 18%), transparent 30%, transparent 70%, oklch(0.55 0.13 160 / 24%));
+}
+html[data-theme="christmas"] .xmas-header-pill nav a[data-status="active"] {
+  color: var(--gold);
+}
+
+/* Section headings get a small frosty snowflake. */
+html[data-theme="christmas"] .xmas-title::before {
+  content: "\2744";
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 0.85em;
+  color: oklch(0.88 0.07 230);
+  text-shadow: 0 0 10px oklch(0.88 0.07 230 / 70%);
+}
+
+html[data-theme="christmas"] h1 {
+  text-shadow: 0 2px 28px oklch(0 0 0 / 55%);
+}
+
+/* Poster cards: keep the poster clean, light the frame instead. */
+html[data-theme="christmas"] .group\/row a:hover > div:first-child {
+  box-shadow:
+    0 18px 42px oklch(0 0 0 / 45%),
+    0 0 0 1px oklch(0.86 0.15 88 / 60%),
+    0 0 30px oklch(0.58 0.23 25 / 30%);
+}
+
+/* Sign-in card: candy-cane ribbon along the top edge. */
+html[data-theme="christmas"] .xmas-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: repeating-linear-gradient(45deg, #d62839 0 10px, #ffffff 10px 20px);
+  opacity: 0.9;
+}
+
+/* Players: lift above the snow layer and frame in gold with a soft red glow. */
+html[data-theme="christmas"] #player {
+  z-index: 45;
+  box-shadow:
+    0 0 0 1px oklch(0.84 0.15 88 / 40%),
+    0 28px 80px -24px oklch(0.58 0.23 25 / 45%);
+}
+
+/* Footer */
+html[data-theme="christmas"] footer {
+  border-color: oklch(0.9 0.08 95 / 18%);
+}
+
+/* Light strands: bulb colours cycle red / gold / green / ice. */
+.xmas-lights .xmas-tile:nth-child(4n + 1) .xmas-bulb { color: #ff4d4d; }
+.xmas-lights .xmas-tile:nth-child(4n + 2) .xmas-bulb { color: #ffd166; }
+.xmas-lights .xmas-tile:nth-child(4n + 3) .xmas-bulb { color: #4ade80; }
+.xmas-lights .xmas-tile:nth-child(4n + 4) .xmas-bulb { color: #7dd3fc; }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+@keyframes xmas-sway {
+  from { transform: rotate(-3.5deg); }
+  to { transform: rotate(3.5deg); }
+}
+
+/* Motion only for people who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-bulb { animation: xmas-twinkle 2.6s ease-in-out infinite; }
+  .xmas-lights .xmas-tile:nth-child(3n + 2) .xmas-bulb { animation-delay: -0.9s; animation-duration: 3.1s; }
+  .xmas-lights .xmas-tile:nth-child(3n) .xmas-bulb { animation-delay: -1.7s; animation-duration: 2.2s; }
+  .xmas-sway { transform-origin: 50% 0; animation: xmas-sway 4.5s ease-in-out infinite alternate; }
+}

@@ -86,7 +86,7 @@ export function Row({ title, shows }: { title: string; shows: Show[] }) {
   return (
     <section className="group/row relative">
       <div className="mb-3 flex items-end justify-between px-4 md:px-10">
-        <h2 className="text-lg font-semibold md:text-xl">{title}</h2>
+        <h2 className="xmas-title text-lg font-semibold md:text-xl">{title}</h2>
         <div className="hidden gap-2 md:flex">
           <button className={btn.icon} onClick={() => scroll(-1)} aria-label={`Scroll ${title} left`}><ChevronLeft className="h-4 w-4" /></button>
           <button className={btn.icon} onClick={() => scroll(1)} aria-label={`Scroll ${title} right`}><ChevronRight className="h-4 w-4" /></button>
