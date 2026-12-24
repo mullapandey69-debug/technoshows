@@ -22,9 +22,9 @@ export const providers: EmbedProvider[] = [
       if (!Number.isInteger(tmdbId) || tmdbId <= 0) return null;
       if (type === "tv") {
         if (!Number.isInteger(season) || season < 0 || !Number.isInteger(episode) || episode <= 0) return null;
-        return `https://bingeapi.st/embed/tv/${tmdbId}/${season}/${episode}?color=000000`;
+        return `https://bingeapi.st/embed/tv/${tmdbId}/${season}/${episode}`;
       }
-      return `https://bingeapi.st/embed/movie/${tmdbId}?color=000000`;
+      return `https://bingeapi.st/embed/movie/${tmdbId}`;
     },
   },
   {
@@ -63,7 +63,7 @@ export const providers: EmbedProvider[] = [
 
 export const activeProvider = providers[0] ?? null;
 
-const safeEmbedHosts = new Set(["web.screenscape.fun", "embed.vidrift.net", "vidora.ac"]);
+const safeEmbedHosts = new Set(["bingeapi.st", "web.screenscape.fun", "embed.vidrift.net", "vidora.ac"]);
 
 export function isSafeEmbedUrl(url: string) {
   try {
