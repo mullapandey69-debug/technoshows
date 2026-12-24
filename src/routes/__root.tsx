@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/ui-kit";
 import { ChristmasDecor } from "@/components/christmas";
+import { SEASONAL_THEME } from "@/lib/season";
 
 function NotFoundComponent() {
   return (
@@ -77,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" data-theme={SEASONAL_THEME ?? undefined}>
       <head>
         <HeadContent />
       </head>
