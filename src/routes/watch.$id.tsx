@@ -161,7 +161,7 @@ function Player({ id, season, episode, still, available, loading }: { id: number
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [providerId, setProviderId] = useState("vidrift");
+  const [providerId, setProviderId] = useState("bingeapi");
   const selectedProvider = providers.find((provider) => provider.id === providerId) ?? providers[0] ?? null;
   const url = selectedProvider?.buildEmbedUrl(id, season, episode) ?? null;
   const valid = url ? isSafeEmbedUrl(url) : false;
@@ -223,7 +223,7 @@ function Player({ id, season, episode, still, available, loading }: { id: number
       </div>
       {still && !url && <img src={still} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
       {url && valid && available && !failed && (
-        <iframe key={attempt} src={url} title={`Season ${season} Episode ${episode}`} className="absolute inset-0 h-full w-full" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="origin" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+        <iframe key={attempt} src={url} title={`Season ${season} Episode ${episode}`} className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="origin" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
       )}
       {overlay}
       <button onClick={fullscreen} aria-label="Fullscreen" className={`${btn.icon} absolute right-3 top-3 z-10 opacity-70 hover:opacity-100`}><Maximize className="h-4 w-4" /></button>
