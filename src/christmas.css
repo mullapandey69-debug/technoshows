@@ -1,0 +1,334 @@
+/*
+ * TechnoShows — Christmas Edition
+ *
+ * Seasonal theme, scoped under `html.xmas` (set in routes/__root.tsx). Every rule
+ * below sits behind that class, so removing "xmas" from <html> restores the
+ * regular look exactly. The theme works mainly by re-pointing the existing design
+ * tokens (--background, --primary, --gold, ...) so every page inherits it, plus a
+ * handful of decorative rules. No layout, routing or behaviour is touched.
+ */
+
+html.xmas {
+  --background: oklch(0.165 0.05 165);
+  --foreground: oklch(0.98 0.006 190);
+  --card: oklch(0.225 0.05 165);
+  --card-foreground: oklch(0.98 0.006 190);
+  --popover: oklch(0.21 0.05 165);
+  --popover-foreground: oklch(0.98 0.006 190);
+  --primary: oklch(0.58 0.22 26);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.28 0.055 165);
+  --secondary-foreground: oklch(0.98 0.006 190);
+  --muted: oklch(0.245 0.05 165);
+  --muted-foreground: oklch(0.77 0.03 195);
+  --accent: oklch(0.33 0.065 160);
+  --accent-foreground: oklch(0.98 0.006 190);
+  --destructive: oklch(0.66 0.2 25);
+  --border: oklch(0.95 0.03 150 / 11%);
+  --input: oklch(0.95 0.03 150 / 14%);
+  --ring: oklch(0.85 0.14 88);
+  --gold: oklch(0.85 0.14 88);
+  --ice: oklch(0.86 0.06 215);
+  --xmas-red: oklch(0.58 0.22 26);
+  --xmas-green: oklch(0.5 0.12 155);
+
+  --gradient-hero:
+    linear-gradient(
+      90deg,
+      oklch(0.165 0.05 165) 0%,
+      oklch(0.165 0.05 165 / 82%) 35%,
+      transparent 75%
+    ),
+    linear-gradient(0deg, oklch(0.165 0.05 165) 0%, transparent 45%);
+  --gradient-page: radial-gradient(
+    1100px 560px at 50% -10%,
+    oklch(0.8 0.13 88 / 11%),
+    transparent 70%
+  );
+  --shadow-card: 0 20px 40px -20px oklch(0.05 0.03 165 / 85%);
+  --shadow-glow:
+    0 0 0 1px oklch(0.85 0.14 88 / 35%), 0 10px 40px -10px oklch(0.58 0.22 26 / 55%),
+    inset 0 1px 0 oklch(1 0 0 / 25%);
+
+  --glass-fill: oklch(0.96 0.03 165 / 7%);
+  --glass-fill-strong: oklch(0.96 0.03 165 / 11%);
+  --glass-edge: oklch(0.95 0.05 150 / 16%);
+  --glass-highlight: oklch(1 0 0 / 22%);
+}
+
+/* A calm winter-night backdrop: pine green, with warm red and gold glows and a cold glint at the bottom. */
+html.xmas body {
+  background-image:
+    radial-gradient(900px 520px at 5% 0%, oklch(0.5 0.17 26 / 17%), transparent 65%),
+    radial-gradient(850px 600px at 95% 18%, oklch(0.55 0.12 160 / 28%), transparent 68%),
+    radial-gradient(800px 420px at 50% -6%, oklch(0.85 0.14 88 / 10%), transparent 70%),
+    radial-gradient(1100px 520px at 50% 105%, oklch(0.8 0.06 215 / 9%), transparent 70%);
+}
+
+html.xmas ::selection {
+  background: oklch(0.58 0.22 26 / 60%);
+  color: oklch(0.99 0 0);
+}
+
+/* ---------- Navigation ---------- */
+
+html.xmas header > div:first-child {
+  position: relative;
+  border-color: oklch(0.85 0.14 88 / 30%);
+  background-image: linear-gradient(
+    90deg,
+    oklch(0.58 0.22 26 / 15%),
+    oklch(0.6 0.12 160 / 13%) 50%,
+    oklch(0.58 0.22 26 / 15%)
+  );
+}
+
+/* Icicles hanging from the bottom edge of the header pill. */
+html.xmas header > div:first-child::after {
+  content: "";
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: calc(100% - 1px);
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 0H36V2H32L30 12L28 2H20L17 8L14 2H8L5 10L3 2H0Z' fill='%23dff3ff' fill-opacity='.8'/%3E%3C/svg%3E")
+    repeat-x top left / 36px 14px;
+}
+
+html.xmas header nav a {
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+html.xmas header nav a:hover {
+  color: var(--gold);
+  text-shadow: 0 0 14px oklch(0.85 0.14 88 / 45%);
+}
+
+/* A little Santa hat on the logo mark. */
+html.xmas a[aria-label="TechnoShows home"] {
+  position: relative;
+}
+html.xmas a[aria-label="TechnoShows home"]::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -10px;
+  width: 22px;
+  height: 20px;
+  z-index: 1;
+  pointer-events: none;
+  transform: rotate(-14deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='20' viewBox='0 0 22 20'%3E%3Cpath d='M2 14C4 6 10 1 18 3C16 5 17 9 20 14Z' fill='%23d62839'/%3E%3Crect x='1' y='13' width='20' height='5' rx='2.5' fill='%23fff'/%3E%3Ccircle cx='18.5' cy='3.5' r='3' fill='%23fff'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* ---------- Buttons, cards and surfaces ---------- */
+
+html.xmas .bg-primary {
+  background-image: linear-gradient(180deg, oklch(0.65 0.21 27), oklch(0.5 0.21 26));
+}
+html.xmas .shadow-glow {
+  transition:
+    box-shadow 220ms ease,
+    filter 220ms ease,
+    transform 220ms ease;
+}
+html.xmas .shadow-glow:hover:not(:disabled) {
+  box-shadow:
+    0 0 0 1px oklch(0.85 0.14 88 / 60%),
+    0 12px 44px -8px oklch(0.58 0.22 26 / 60%),
+    0 0 26px oklch(0.85 0.14 88 / 22%),
+    inset 0 1px 0 oklch(1 0 0 / 28%);
+}
+
+/* A festive ribbon along the top of cards, auth panel, notices and the announcement popup. */
+html.xmas .bg-card.rounded-2xl::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--xmas-red),
+    var(--gold),
+    var(--xmas-green),
+    transparent
+  );
+  opacity: 0.9;
+}
+
+/* Poster hover: warm gold edge-light instead of the plain ring. Posters themselves are never covered. */
+@media (hover: hover) {
+  html.xmas .group\/row a:hover > div:first-child,
+  html.xmas a.group:hover > div.relative.aspect-\[2\/3\] {
+    box-shadow:
+      0 18px 44px oklch(0.05 0.03 165 / 55%),
+      0 0 0 1px oklch(0.85 0.14 88 / 55%),
+      0 0 28px oklch(0.85 0.14 88 / 18%);
+  }
+}
+
+/* Snowflake marker before row / section titles. */
+html.xmas .group\/row h2,
+html.xmas main section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+html.xmas .group\/row h2::before,
+html.xmas main section > h2::before {
+  content: "";
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bfe6ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3Cpath d='M9 4l3 2 3-2M9 20l3-2 3 2'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Inputs: gold focus glow. */
+html.xmas input:focus,
+html.xmas textarea:focus,
+html.xmas select:focus {
+  border-color: oklch(0.85 0.14 88 / 70%);
+  box-shadow: 0 0 0 3px oklch(0.85 0.14 88 / 14%);
+}
+
+/* Watch page: a soft festive frame around the player. Outside the player only; its contents are untouched. */
+html.xmas #player {
+  box-shadow:
+    0 0 0 1px oklch(0.85 0.14 88 / 28%),
+    0 24px 70px -24px oklch(0.5 0.12 155 / 55%),
+    0 0 60px -30px oklch(0.58 0.22 26 / 45%);
+}
+
+html.xmas footer {
+  margin-top: 0;
+  border-top-color: oklch(0.85 0.14 88 / 20%);
+}
+
+/* ---------- Fairy lights across the top of the screen ---------- */
+
+.xmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  z-index: 60;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cpath d='M0 2Q30 18 60 2Q90 18 120 2' fill='none' stroke='%23123524' stroke-width='1.4'/%3E%3C/svg%3E")
+    repeat-x top left / 120px 34px;
+}
+.xmas-lights::before,
+.xmas-lights::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: 120px 34px;
+}
+/* Set A: red + green bulbs. Set B: gold + blue bulbs. They breathe in alternation. */
+.xmas-lights::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cg%3E%3Ccircle cx='15' cy='15' r='9' fill='%23ff4d4d' fill-opacity='.22'/%3E%3Crect x='13.5' y='8' width='3' height='4' rx='1' fill='%23123524'/%3E%3Cellipse cx='15' cy='15' rx='3.4' ry='4.6' fill='%23ff4d4d'/%3E%3Ccircle cx='75' cy='15' r='9' fill='%2345d483' fill-opacity='.22'/%3E%3Crect x='73.5' y='8' width='3' height='4' rx='1' fill='%23123524'/%3E%3Cellipse cx='75' cy='15' rx='3.4' ry='4.6' fill='%2345d483'/%3E%3C/g%3E%3C/svg%3E");
+  animation: xmas-twinkle-a 2.6s ease-in-out infinite;
+}
+.xmas-lights::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cg%3E%3Ccircle cx='45' cy='15' r='9' fill='%23ffd86b' fill-opacity='.24'/%3E%3Crect x='43.5' y='8' width='3' height='4' rx='1' fill='%23123524'/%3E%3Cellipse cx='45' cy='15' rx='3.4' ry='4.6' fill='%23ffd86b'/%3E%3Ccircle cx='105' cy='15' r='9' fill='%2374c7ff' fill-opacity='.22'/%3E%3Crect x='103.5' y='8' width='3' height='4' rx='1' fill='%23123524'/%3E%3Cellipse cx='105' cy='15' rx='3.4' ry='4.6' fill='%2374c7ff'/%3E%3C/g%3E%3C/svg%3E");
+  animation: xmas-twinkle-b 2.6s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .xmas-lights {
+    height: 28px;
+    background-size: 96px 28px;
+  }
+  .xmas-lights::before,
+  .xmas-lights::after {
+    background-size: 96px 28px;
+  }
+}
+
+/* ---------- Decorations: hanging ornaments, trees, footer scene ---------- */
+
+.xmas-hang {
+  position: absolute;
+  top: 0;
+  transform-origin: 50% 0;
+  animation: xmas-swing 5.5s ease-in-out infinite;
+}
+.xmas-string {
+  display: block;
+  width: 1px;
+  margin: 0 auto;
+  background: oklch(0.9 0.05 90 / 55%);
+}
+
+.xmas-greeting {
+  background: linear-gradient(90deg, oklch(0.85 0.14 88), oklch(0.97 0.02 90), oklch(0.85 0.14 88));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.xmas-tree .tw {
+  animation: xmas-twinkle-a 2.2s ease-in-out infinite;
+}
+.xmas-tree .tw:nth-of-type(2n) {
+  animation-name: xmas-twinkle-b;
+}
+.xmas-tree .tw:nth-of-type(3n) {
+  animation-delay: 0.7s;
+}
+.xmas-tree .tw:nth-of-type(5n) {
+  animation-delay: 1.3s;
+}
+
+@keyframes xmas-twinkle-a {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes xmas-twinkle-b {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes xmas-swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Accessibility: no motion when the visitor asks for none (the snowfall canvas checks this in JS). */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights::before,
+  .xmas-lights::after,
+  .xmas-hang,
+  .xmas-tree .tw {
+    animation: none !important;
+  }
+  .xmas-lights::after {
+    opacity: 0.7;
+  }
+}
