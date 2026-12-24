@@ -16,15 +16,15 @@ export interface EmbedProvider {
 
 export const providers: EmbedProvider[] = [
   {
-    id: "vidrift",
+    id: "bingeapi",
     name: "Server 1",
     buildEmbedUrl(tmdbId, season, episode, type = "tv") {
       if (!Number.isInteger(tmdbId) || tmdbId <= 0) return null;
       if (type === "tv") {
         if (!Number.isInteger(season) || season < 0 || !Number.isInteger(episode) || episode <= 0) return null;
-        return `https://embed.vidrift.net/embed/tv/${tmdbId}/${season}/${episode}`;
+        return `https://bingeapi.st/embed/tv/${tmdbId}/${season}/${episode}?color=000000`;
       }
-      return `https://embed.vidrift.net/embed/movie/${tmdbId}`;
+      return `https://bingeapi.st/embed/movie/${tmdbId}?color=000000`;
     },
   },
   {
