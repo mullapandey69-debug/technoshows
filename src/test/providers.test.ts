@@ -5,11 +5,11 @@ describe("BingeAPI default provider and provider ordering", () => {
   it("uses BingeAPI as Server 1 for movies", () => {
     expect(activeProvider?.id).toBe("bingeapi");
     expect(activeProvider?.name).toBe("Server 1");
-    expect(activeProvider?.buildEmbedUrl(27205, 0, 1, "movie")).toBe("https://bingeapi.st/embed/movie/27205?color=000000");
+    expect(activeProvider?.buildEmbedUrl(27205, 0, 1, "movie")).toBe("https://bingeapi.st/embed/movie/27205");
   });
 
   it("maps TV episodes to BingeAPI", () => {
-    expect(activeProvider?.buildEmbedUrl(1396, 1, 1)).toBe("https://bingeapi.st/embed/tv/1396/1/1?color=000000");
+    expect(activeProvider?.buildEmbedUrl(1396, 1, 1)).toBe("https://bingeapi.st/embed/tv/1396/1/1");
   });
 
   it("keeps VidRift last and labels it Server Down", () => {
