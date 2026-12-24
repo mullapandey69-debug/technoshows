@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { activeProvider } from "@/lib/providers";
+import { activeProvider, providers } from "@/lib/providers";
 
-describe("Owner-supplied ScreenScape episode mapping", () => {
-  it("matches the owner's exact English episode link", () => {
-    expect(activeProvider?.buildEmbedUrl(1396, 1, 1)).toBe("https://nxsha.screenscape.me/embed?tmdb=1396&type=tv&s=1&e=1&lan=eng");
+describe("BingeAPI default provider and provider ordering", () => {
+  it("uses BingeAPI as Server 1 for movies", () => {
+    expect(activeProvider?.id).toBe("bingeapi");
+    expect(activeProvider?.name).toBe("Server 1");
+    expect(activeProvider?.buildEmbedUrl(27205, 0, 1, "movie")).toBe("https://bingeapi.st/embed/movie/27205?color=000000");
   });
-  it("maps another episode without retaining the example identifiers", () => {
-    expect(activeProvider?.buildEmbedUrl(1399, 2, 3)).toBe("https://nxsha.screenscape.me/embed?tmdb=1399&type=tv&s=2&e=3&lan=eng");
+
+  it("maps TV episodes to BingeAPI", () => {
+    expect(activeProvider?.buildEmbedUrl(1396, 1, 1)).toBe("https://bingeapi.st/embed/tv/1396/1/1?color=000000");
+  });
+
+  it("keeps VidRift last and labels it Server Down", () => {
+    expect(providers.at(-1)?.id).toBe("vidrift");
+    expect(providers.at(-1)?.name).toBe("Server Down");
   });
 });
