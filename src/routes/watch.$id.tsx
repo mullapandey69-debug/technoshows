@@ -11,6 +11,7 @@ import { providers, isSafeEmbedUrl } from "@/lib/providers";
 import { recallEpisode, rememberEpisode, saveProgress } from "@/lib/library";
 import { useAuth } from "@/hooks/use-auth";
 import { showQuery } from "./show.$id";
+import technoShowsMark from "@/assets/mark.png";
 
 export const Route = createFileRoute("/watch/$id")({
   validateSearch: z.object({ s: z.coerce.number().int().min(0).optional(), e: z.coerce.number().int().min(1).optional() }),
@@ -224,6 +225,12 @@ function Player({ id, season, episode, still, available, loading }: { id: number
       {still && !url && <img src={still} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
       {url && valid && available && !failed && (
         <iframe key={attempt} src={url} title={`Season ${season} Episode ${episode}`} className="absolute inset-0 h-full w-full" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="origin" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+      )}
+      {providerId === "vidora" && loaded && !failed && available && (
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-[6.5%] left-[72.5%] z-[5] flex h-8 w-[108px] items-center justify-center gap-1.5 rounded bg-[#080b08] px-2 shadow-sm">
+          <img src={technoShowsMark} alt="" className="h-5 w-5 object-contain" />
+          <span className="whitespace-nowrap text-[10px] font-semibold tracking-tight text-white">TechnoShows</span>
+        </div>
       )}
       {overlay}
       <button onClick={fullscreen} aria-label="Fullscreen" className={`${btn.icon} absolute right-3 top-3 z-10 opacity-70 hover:opacity-100`}><Maximize className="h-4 w-4" /></button>
