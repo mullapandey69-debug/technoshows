@@ -83,8 +83,8 @@ function WatchPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 pt-24 md:px-10">
       {/* Title block */}
-      <div className="glass glass-sheen flex gap-5 rounded-[28px] p-5 md:p-6">
-        {show.poster_path && <img src={img(show.poster_path, "w185")!} alt="" className="hidden w-24 rounded-2xl shadow-card ring-1 ring-white/15 sm:block md:w-28" />}
+      <div className="flex gap-5">
+        {show.poster_path && <img src={img(show.poster_path, "w185")!} alt="" className="hidden w-24 rounded-xl ring-1 ring-border sm:block md:w-28" />}
         <div className="min-w-0 flex-1">
           <Link to="/show/$id" params={{ id: String(id) }} className="text-3xl font-extrabold hover:text-primary md:text-4xl">{show.name}</Link>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -126,20 +126,20 @@ function WatchPage() {
         <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4" role="tablist" aria-label="Seasons">
           {seasons.map((se) => (
             <button key={se.id} role="tab" aria-selected={se.season_number === seasonNum} onClick={() => go(se.season_number, 1)}
-              className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold ${se.season_number === seasonNum ? "primary-glass" : "glass-btn text-foreground"}`}>
+              className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${se.season_number === seasonNum ? "bg-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}>
               {se.name}
             </button>
           ))}
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {season.isLoading && Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton h-24 rounded-2xl" />)}
+          {season.isLoading && Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton h-24 rounded-xl" />)}
           {season.data && !season.data.ok && <p className="text-sm text-muted-foreground">Episode list couldn't be loaded for this season.</p>}
           {episodes.map((e) => {
             const active = e.episode_number === epNum;
             return (
               <button key={e.id} onClick={() => go(seasonNum, e.episode_number)} aria-current={active}
-                className="glass-btn flex gap-3 rounded-2xl p-2.5 text-left aria-[current=true]:border-primary/70">
-                <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-xl bg-muted">
+                className={`flex gap-3 rounded-xl p-2 text-left ring-1 transition ${active ? "bg-secondary ring-primary" : "ring-border hover:bg-secondary/60"}`}>
+                <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-muted">
                   {img(e.still_path, "w342") && <img src={img(e.still_path, "w342")!} alt="" loading="lazy" className="h-full w-full object-cover" />}
                   {active && <div className="absolute inset-0 flex items-center justify-center bg-background/50"><Play className="h-6 w-6 fill-current text-primary" /></div>}
                 </div>
@@ -162,7 +162,7 @@ function Player({ id, season, episode, still, available, loading }: { id: number
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [providerId, setProviderId] = useState("vidrift");
+  const [providerId, setProviderId] = useState("bingeapi");
   const selectedProvider = providers.find((provider) => provider.id === providerId) ?? providers[0] ?? null;
   const url = selectedProvider?.buildEmbedUrl(id, season, episode) ?? null;
   const valid = url ? isSafeEmbedUrl(url) : false;
@@ -213,11 +213,11 @@ function Player({ id, season, episode, still, available, loading }: { id: number
   );
 
   return (
-    <div id="player" ref={ref} className="group relative mt-8 aspect-video w-full overflow-hidden rounded-3xl bg-player shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/15">
+    <div id="player" ref={ref} className="group relative mt-8 aspect-video w-full overflow-hidden rounded-2xl bg-player shadow-card ring-1 ring-border">
       <div className="absolute left-3 top-3 z-20 flex flex-wrap gap-2">
         {providers.map((provider) => (
           <button key={provider.id} type="button" onClick={() => changeProvider(provider.id)} aria-pressed={provider.id === providerId}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${provider.id === providerId ? "primary-glass" : "glass-btn text-foreground"}`}>
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold backdrop-blur transition ${provider.id === providerId ? "bg-primary text-primary-foreground" : "bg-background/80 text-foreground hover:bg-background"}`}>
             {provider.name}
           </button>
         ))}
