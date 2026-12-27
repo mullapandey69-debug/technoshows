@@ -45,7 +45,7 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 pt-16">
-      <div className="w-full max-w-sm rounded-2xl border bg-card p-8 shadow-card">
+      <div className="glass glass-sheen w-full max-w-sm rounded-[28px] p-8 md:p-9">
         <Logo />
         <h1 className="mt-6 text-2xl font-bold">{mode === "in" ? "Welcome back" : "Create your account"}</h1>
         <p className="mt-1 text-sm text-muted-foreground">Save your watchlist and pick up where you left off.</p>
@@ -53,8 +53,8 @@ function AuthPage() {
         <button onClick={() => oauth("lovable")} className={`${btn.ghost} mt-2 w-full`}>Continue with Lovable</button>
         <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground"><div className="h-px flex-1 bg-border" />or<div className="h-px flex-1 bg-border" /></div>
         <form onSubmit={submit} className="space-y-3">
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" className="h-11 w-full rounded-lg border bg-input/30 px-3 outline-none focus:border-primary" />
-          <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" aria-label="Password" className="h-11 w-full rounded-lg border bg-input/30 px-3 outline-none focus:border-primary" />
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" className="h-12 w-full rounded-xl border px-4 outline-none" />
+          <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" aria-label="Password" className="h-12 w-full rounded-xl border px-4 outline-none" />
           <button disabled={busy} className={`${btn.primary} w-full`}>{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Sign up"}</button>
         </form>
         {msg && <p className={`mt-3 text-sm ${msg.ok ? "text-gold" : "text-destructive"}`}>{msg.text}</p>}

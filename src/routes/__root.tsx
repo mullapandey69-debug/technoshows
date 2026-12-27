@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/ui-kit";
 import { ChristmasDecor, ChristmasScene } from "@/components/christmas";
+import { SEASON_ACTIVE } from "@/lib/season";
 
 function NotFoundComponent() {
   return (
@@ -23,7 +24,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold">404</h1>
         <h2 className="mt-4 text-xl font-semibold">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">This page doesn't exist or has moved.</p>
-        <Link to="/" className="mt-6 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Go home</Link>
+        <Link to="/" className="primary-glass mt-6 inline-flex rounded-full px-6 py-3 text-sm font-semibold">Go home</Link>
       </div>
     </div>
   );
@@ -41,8 +42,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <h1 className="text-xl font-semibold">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">Something went wrong. Try again or head back home.</p>
         <div className="mt-6 flex justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Try again</button>
-          <a href="/" className="rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold">Go home</a>
+          <button onClick={() => { router.invalidate(); reset(); }} className="primary-glass rounded-full px-6 py-3 text-sm font-semibold">Try again</button>
+          <a href="/" className="glass-btn rounded-full px-6 py-3 text-sm font-semibold">Go home</a>
         </div>
       </div>
     </div>
@@ -58,7 +59,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "TechnoShows: discover, track and watch TV shows." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#0d211a" },
+      { name: "theme-color", content: SEASON_ACTIVE ? "#0d211a" : "#15161d" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -77,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark xmas">
+    <html lang="en" className={SEASON_ACTIVE ? "dark xmas" : "dark"}>
       <head>
         <HeadContent />
       </head>
@@ -94,14 +95,15 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <ChristmasDecor />
+        {SEASON_ACTIVE && <ChristmasDecor />}
         <Header />
         <main className="min-h-screen">
           <Outlet />
         </main>
-        <ChristmasScene />
-        <footer className="mt-20 border-t px-4 py-8 text-center text-xs text-muted-foreground md:px-10">
-          TechnoShows · Show data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
+        {SEASON_ACTIVE && <ChristmasScene />}
+        <footer className="mt-24 border-t border-white/10 px-4 py-10 text-center text-xs leading-relaxed text-muted-foreground md:px-10">
+          <p className="font-display text-sm font-semibold text-foreground/90">Techno<span className="text-primary">Shows</span></p>
+          <p className="mx-auto mt-2 max-w-xl">Show data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
         </footer>
       </AuthProvider>
     </QueryClientProvider>

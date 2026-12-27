@@ -37,34 +37,48 @@
   --color-player: var(--player);
 }
 
+/* ==========================================================================
+   Design tokens: a calm, cool "ink" base with TechnoShows red as the one accent.
+   ========================================================================== */
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.13 0.004 285);
-  --foreground: oklch(0.97 0 0);
-  --card: oklch(0.18 0.005 285);
-  --card-foreground: oklch(0.97 0 0);
-  --popover: oklch(0.17 0.005 285);
-  --popover-foreground: oklch(0.97 0 0);
-  --primary: oklch(0.6 0.23 25);
+  --radius: 1rem;
+  --background: oklch(0.135 0.012 270);
+  --foreground: oklch(0.975 0.004 270);
+  --card: oklch(0.19 0.014 270);
+  --card-foreground: oklch(0.975 0.004 270);
+  --popover: oklch(0.18 0.014 270);
+  --popover-foreground: oklch(0.975 0.004 270);
+  --primary: oklch(0.64 0.22 25);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.24 0.006 285);
-  --secondary-foreground: oklch(0.97 0 0);
-  --muted: oklch(0.21 0.005 285);
-  --muted-foreground: oklch(0.7 0.01 285);
-  --accent: oklch(0.27 0.008 285);
-  --accent-foreground: oklch(0.97 0 0);
-  --destructive: oklch(0.62 0.21 25);
+  --secondary: oklch(0.25 0.014 270);
+  --secondary-foreground: oklch(0.975 0.004 270);
+  --muted: oklch(0.22 0.012 270);
+  --muted-foreground: oklch(0.74 0.014 270);
+  --accent: oklch(0.3 0.016 270);
+  --accent-foreground: oklch(0.975 0.004 270);
+  --destructive: oklch(0.66 0.21 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(1 0 0 / 9%);
+  --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.6 0.23 25);
+  --ring: oklch(0.74 0.16 25);
   --gold: oklch(0.82 0.15 85);
   --player: oklch(0 0 0);
-  --gradient-hero: linear-gradient(90deg, oklch(0.13 0.004 285) 0%, oklch(0.13 0.004 285 / 85%) 35%, transparent 75%),
-    linear-gradient(0deg, oklch(0.13 0.004 285) 0%, transparent 45%);
-  --gradient-page: radial-gradient(1200px 600px at 50% -10%, oklch(0.22 0.03 25 / 35%), transparent 70%);
-  --shadow-card: 0 20px 40px -20px oklch(0 0 0 / 80%);
-  --shadow-glow: 0 0 0 1px oklch(0.6 0.23 25 / 40%), 0 10px 40px -10px oklch(0.6 0.23 25 / 50%);
+  --gradient-hero:
+    linear-gradient(90deg, oklch(0.135 0.012 270 / 94%) 0%, oklch(0.135 0.012 270 / 62%) 38%, transparent 78%),
+    linear-gradient(0deg, oklch(0.135 0.012 270) 0%, oklch(0.135 0.012 270 / 55%) 22%, transparent 55%);
+  --gradient-page: none;
+  --shadow-card: 0 22px 44px -22px oklch(0 0 0 / 85%);
+  --shadow-glow: 0 0 0 1px oklch(0.64 0.22 25 / 40%), 0 10px 40px -10px oklch(0.64 0.22 25 / 50%);
+
+  /* Liquid glass: a faint white fill, a bright top edge (the specular line),
+     a soft inner edge and a deep drop shadow. Christmas re-points these under html.xmas. */
+  --glass-fill: oklch(1 0 0 / 6%);
+  --glass-fill-strong: oklch(1 0 0 / 11%);
+  --glass-edge: oklch(1 0 0 / 14%);
+  --glass-highlight: oklch(1 0 0 / 26%);
+  --glass-blur: 22px;
+  --glass-shadow:
+    inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 oklch(1 0 0 / 3%), 0 20px 50px -20px oklch(0 0 0 / 70%);
 }
 
 @layer base {
@@ -77,9 +91,11 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  ::selection { background: oklch(0.64 0.22 25 / 45%); color: #fff; }
 }
 
 @utility bg-hero-fade { background: var(--gradient-hero); }
@@ -97,83 +113,155 @@
 
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-
-/* TechnoShows Liquid Glass surfaces */
-:root {
-  --glass-fill: oklch(1 0 0 / 7%);
-  --glass-fill-strong: oklch(1 0 0 / 11%);
-  --glass-edge: oklch(1 0 0 / 16%);
-  --glass-highlight: oklch(1 0 0 / 22%);
-  --glass-shadow: 0 18px 55px oklch(0 0 0 / 34%), inset 0 1px 0 var(--glass-highlight);
-}
-
-body {
-  background-image:
-    radial-gradient(900px 520px at 5% 0%, oklch(0.34 0.12 25 / 17%), transparent 65%),
-    radial-gradient(850px 600px at 95% 22%, oklch(0.3 0.08 275 / 13%), transparent 68%),
-    var(--gradient-page);
-  background-attachment: fixed;
-}
-
-/* Shared translucent surfaces used throughout browse, auth, lists and detail pages. */
-.bg-card,
-.bg-popover,
-.bg-secondary,
-.bg-secondary\/80,
-.bg-secondary\/60 {
-  background-color: var(--glass-fill);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  backdrop-filter: blur(22px) saturate(155%);
-}
-
-.bg-card,
-.bg-popover {
-  border-color: var(--glass-edge);
+/* ==========================================================================
+   Liquid glass building blocks
+   glass        a panel or card
+   glass-sheen  adds the soft diagonal light sweep to a large panel
+   glass-btn    a quiet interactive glass control (buttons, pills, tabs)
+   glass-chip   a small label, e.g. rating or genre
+   primary-glass the one loud call to action, in glossy red
+   ========================================================================== */
+@utility glass {
+  isolation: isolate;
+  background: linear-gradient(150deg, var(--glass-fill-strong) 0%, var(--glass-fill) 58%);
+  border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
   box-shadow: var(--glass-shadow);
 }
 
-input:not([type="checkbox"]):not([type="radio"]),
+@utility glass-sheen {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(118deg, oklch(1 0 0 / 15%) 0%, oklch(1 0 0 / 4%) 26%, transparent 50%),
+      radial-gradient(120% 90% at 100% 100%, oklch(1 0 0 / 5%), transparent 60%);
+  }
+}
+
+@utility glass-btn {
+  background: linear-gradient(180deg, var(--glass-fill-strong), var(--glass-fill));
+  border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 20px -10px oklch(0 0 0 / 60%);
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  &:hover { background: linear-gradient(180deg, oklch(1 0 0 / 18%), oklch(1 0 0 / 9%)); border-color: oklch(1 0 0 / 26%); }
+  &:active { transform: scale(0.97); }
+  &:disabled, &[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+}
+
+@utility glass-chip {
+  background: oklch(1 0 0 / 9%);
+  border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 18%);
+}
+
+@utility primary-glass {
+  color: var(--primary-foreground);
+  background: linear-gradient(180deg, oklch(0.71 0.19 27) 0%, oklch(0.58 0.23 25) 100%);
+  border: 1px solid oklch(1 0 0 / 22%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 42%),
+    inset 0 -12px 20px -12px oklch(0.4 0.2 25 / 65%),
+    0 12px 30px -10px oklch(0.64 0.22 25 / 70%);
+  transition: filter 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  &:hover { filter: brightness(1.08); }
+  &:active { transform: scale(0.97); }
+  &:disabled, &[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+}
+
+/* Pages that still use the shared card tokens get the same glass without edits. */
+.bg-card,
+.bg-popover {
+  background: linear-gradient(150deg, var(--glass-fill-strong) 0%, var(--glass-fill) 58%);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  box-shadow: var(--glass-shadow);
+}
+.bg-secondary,
+.bg-secondary\/80,
+.bg-secondary\/60 {
+  background-color: var(--glass-fill-strong);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* A still, cool backdrop with soft colour pools: gives the glass something to bend. */
+body {
+  background-image:
+    radial-gradient(900px 620px at 6% -6%, oklch(0.42 0.13 22 / 22%), transparent 62%),
+    radial-gradient(900px 660px at 100% 10%, oklch(0.4 0.11 282 / 22%), transparent 64%),
+    radial-gradient(1000px 720px at 55% 108%, oklch(0.38 0.08 232 / 18%), transparent 66%);
+  background-attachment: fixed;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 textarea,
 select {
   background-color: oklch(1 0 0 / 6%);
   border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 8%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
-input:focus,
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
 textarea:focus,
 select:focus {
   background-color: oklch(1 0 0 / 10%);
-  border-color: oklch(0.72 0.18 25 / 70%);
-  box-shadow: 0 0 0 3px oklch(0.6 0.23 25 / 14%);
+  border-color: oklch(0.74 0.16 25 / 75%);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 10%), 0 0 0 4px oklch(0.64 0.22 25 / 16%);
 }
+input::placeholder, textarea::placeholder { color: oklch(1 0 0 / 40%); }
 
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
 
-.bg-card,
-.rounded-xl.border,
-.rounded-2xl.border {
-  position: relative;
-}
-
+/* Poster cards: lift and light the frame; the poster itself is never tinted. */
 @media (prefers-reduced-motion: no-preference) {
-  .group\/row a > div:first-child {
-    transition: transform 320ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms ease;
-  }
-  .group\/row a:hover > div:first-child {
-    box-shadow: 0 18px 42px oklch(0 0 0 / 45%), 0 0 0 1px oklch(1 0 0 / 20%);
-  }
+  .poster-card { transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 320ms ease; }
+  .group:hover .poster-card { box-shadow: 0 26px 50px -20px oklch(0 0 0 / 85%), 0 0 0 1px oklch(1 0 0 / 28%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn, .primary-glass { transition: none; }
+  .glass-btn:active, .primary-glass:active { transform: none; }
 }
 
-@supports not ((backdrop-filter: blur(1px))) {
-  .bg-card, .bg-popover, .bg-secondary, .bg-secondary\/80, .bg-secondary\/60 {
-    background-color: oklch(0.19 0.006 285 / 96%);
+/* Header: the pill gets a touch more body once the page has scrolled under it. */
+.glass-header[data-scrolled="true"] {
+  background: linear-gradient(150deg, oklch(1 0 0 / 14%) 0%, oklch(1 0 0 / 8%) 58%);
+  box-shadow: var(--glass-shadow), 0 18px 50px -18px oklch(0 0 0 / 80%);
+}
+
+/* No backdrop-filter support, or the user asked for less transparency: solid, still tidy surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-btn, .glass-chip, .bg-card, .bg-popover, .bg-secondary, .bg-secondary\/80, .bg-secondary\/60 {
+    background: oklch(0.21 0.014 270 / 96%);
   }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-btn, .glass-chip, .bg-card, .bg-popover, .bg-secondary, .bg-secondary\/80, .bg-secondary\/60,
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+    background: oklch(0.21 0.014 270);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --glass-edge: oklch(1 0 0 / 32%); --muted-foreground: oklch(0.85 0.01 270); }
 }
 
 @media (max-width: 640px) {
   body { background-attachment: scroll; }
+  :root { --glass-blur: 16px; }
 }
