@@ -61,8 +61,8 @@ function MoviePage() {
 
   return (
     <main className="mx-auto max-w-[1400px] px-4 pt-24 md:px-10">
-      <div className="glass glass-sheen flex flex-col gap-5 rounded-[28px] p-5 sm:flex-row md:p-6">
-        {movie.poster_path && <img src={img(movie.poster_path, "w342")!} alt={movie.title} className="hidden w-32 rounded-2xl shadow-card ring-1 ring-white/15 sm:block" />}
+      <div className="flex flex-col gap-5 sm:flex-row">
+        {movie.poster_path && <img src={img(movie.poster_path, "w342")!} alt={movie.title} className="hidden w-32 rounded-xl ring-1 ring-border sm:block" />}
         <div className="min-w-0 flex-1">
           <h1 className="text-3xl font-extrabold md:text-4xl">{movie.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -74,7 +74,7 @@ function MoviePage() {
         </div>
       </div>
 
-      <section id="player" className="group relative mt-8 aspect-video w-full overflow-hidden rounded-3xl bg-black shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/15">
+      <section id="player" className="group relative mt-8 aspect-video w-full overflow-hidden rounded-2xl bg-black ring-1 ring-border">
         <div className="absolute left-3 top-3 z-20 flex flex-wrap gap-2">
           {providers.map((provider) => (
             <button
@@ -82,7 +82,7 @@ function MoviePage() {
               type="button"
               onClick={() => changeProvider(provider.id)}
               aria-pressed={provider.id === providerId}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${provider.id === providerId ? "primary-glass" : "glass-btn text-foreground"}`}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold backdrop-blur transition ${provider.id === providerId ? "bg-primary text-primary-foreground" : "bg-background/80 text-foreground hover:bg-background"}`}
             >
               {provider.name}
             </button>
