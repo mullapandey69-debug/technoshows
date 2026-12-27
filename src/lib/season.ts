@@ -1,6 +1,5 @@
 /**
- * Seasonal decorations switch. `true` turns on the Christmas Edition (the `xmas`
- * class on <html>, snowfall, lights, hero ornaments and the footer scene);
- * `false` shows the regular TechnoShows look.
+ * Keep the Christmas colour treatment active while limiting animated decoration
+ * to the gentle snowfall canvas mounted at the app root.
  */
-export const SEASON_ACTIVE = false;
+export const SEASON_ACTIVE = true;
