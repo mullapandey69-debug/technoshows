@@ -44,15 +44,15 @@ function ShowPage() {
         {s.backdrop_path && <img src={img(s.backdrop_path, "original")!} alt="" className="absolute inset-0 h-full w-full object-cover" />}
         <div className="bg-hero-fade absolute inset-0" />
         <div className="relative mx-auto flex max-w-[1500px] flex-col gap-8 px-4 pb-12 pt-32 md:flex-row md:items-end md:px-10">
-          {s.poster_path && <img src={img(s.poster_path, "w500")!} alt={s.name} className="w-44 rounded-3xl shadow-card ring-1 ring-white/15 md:w-60" />}
-          <div className="glass glass-sheen max-w-2xl rounded-[28px] p-6 md:p-8">
+          {s.poster_path && <img src={img(s.poster_path, "w500")!} alt={s.name} className="w-44 rounded-2xl shadow-card ring-1 ring-border md:w-60" />}
+          <div className="max-w-2xl">
             <h1 className="text-4xl font-extrabold md:text-5xl">{s.name}</h1>
             {s.tagline && <p className="mt-2 italic text-muted-foreground">{s.tagline}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span>{year(s.first_air_date)}</span><span>•</span><Rating value={s.vote_average} /><span>•</span>
               <span>{s.number_of_seasons} season{s.number_of_seasons === 1 ? "" : "s"} · {s.number_of_episodes} episodes</span>
             </div>
-            <div className="mt-3 flex flex-wrap gap-2">{s.genres.map((g) => <span key={g.id} className="glass-chip rounded-full px-3 py-1 text-xs">{g.name}</span>)}</div>
+            <div className="mt-3 flex flex-wrap gap-2">{s.genres.map((g) => <span key={g.id} className="rounded-full border px-3 py-1 text-xs">{g.name}</span>)}</div>
             <p className="mt-5 text-foreground/85">{s.overview || "No description available."}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link to="/watch/$id" params={{ id: String(s.id) }} className={btn.primary}><Play className="h-4 w-4 fill-current" />Watch Now</Link>
@@ -62,12 +62,12 @@ function ShowPage() {
         </div>
       </section>
       <section className="mx-auto max-w-[1500px] px-4 md:px-10">
-        <h2 className="mb-5 text-xl font-semibold tracking-tight md:text-2xl">Seasons</h2>
+        <h2 className="mb-4 text-xl font-semibold">Seasons</h2>
         {seasons.length === 0 ? <p className="text-sm text-muted-foreground">No season information available yet.</p> : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7">
             {seasons.map((se) => (
               <Link key={se.id} to="/watch/$id" params={{ id: String(s.id) }} search={{ s: se.season_number, e: 1 }} className="group">
-                <div className="aspect-[2/3] overflow-hidden rounded-2xl bg-muted shadow-card ring-1 ring-white/10 transition duration-300 group-hover:ring-white/30 md:group-hover:-translate-y-1">
+                <div className="aspect-[2/3] overflow-hidden rounded-xl bg-muted ring-1 ring-border group-hover:ring-primary/60">
                   {img(se.poster_path ?? s.poster_path) && <img src={img(se.poster_path ?? s.poster_path)!} alt={se.name} loading="lazy" className="h-full w-full object-cover" />}
                 </div>
                 <p className="mt-2 text-sm font-medium">{se.name}</p>
@@ -77,7 +77,7 @@ function ShowPage() {
           </div>
         )}
       </section>
-      {s.recommendations?.results.length ? <div className="mt-14"><Row title="More like this" shows={s.recommendations.results.filter((r) => r.poster_path)} /></div> : null}
+      {s.recommendations?.results.length ? <div className="mt-12"><Row title="More like this" shows={s.recommendations.results.filter((r) => r.poster_path)} /></div> : null}
     </>
   );
 }
