@@ -72,7 +72,7 @@ function SearchPage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Search movies and TV shows…"
-          className="h-14 w-full rounded-full border pl-14 pr-12 text-base outline-none md:h-16 md:pl-16 md:text-lg"
+          className="h-14 w-full rounded-full border bg-card pl-14 pr-12 text-base outline-none transition focus:border-primary"
         />
         {res.isFetching && <Loader2 className="absolute right-5 top-1/2 h-5 w-5 -translate-y-1/2 animate-spin text-primary" />}
       </label>
@@ -80,7 +80,7 @@ function SearchPage() {
       {!debounced && (
         <div className="mt-4 flex flex-wrap gap-2">
           {suggestions.map((s) => (
-            <button key={s} onClick={() => setText(s)} className="glass-btn rounded-full px-4 py-2 text-sm">
+            <button key={s} onClick={() => setText(s)} className="rounded-full border bg-secondary/60 px-4 py-1.5 text-sm hover:border-primary">
               {s}
             </button>
           ))}
@@ -89,7 +89,7 @@ function SearchPage() {
 
       <div className="mt-10">
         {debounced ? (
-          res.isLoading ? <Grid>{Array.from({ length: 12 }).map((_, i) => <div key={i} className="skeleton aspect-[2/3] rounded-2xl" />)}</Grid>
+          res.isLoading ? <Grid>{Array.from({ length: 12 }).map((_, i) => <div key={i} className="skeleton aspect-[2/3] rounded-xl" />)}</Grid>
           : res.isError ? <DataNotice reason="error" />
           : res.data && !res.data.ok ? <DataNotice reason={res.data.reason} />
           : res.data?.ok && res.data.results.length === 0 ? (
@@ -108,7 +108,7 @@ function SearchPage() {
         ) : popular.data && !popular.data.ok ? <DataNotice reason={popular.data.reason} />
           : popular.data?.ok ? (
             <>
-              <h2 className="mb-5 text-lg font-semibold tracking-tight md:text-2xl">Popular TV shows right now</h2>
+              <h2 className="mb-4 text-lg font-semibold">Popular TV shows right now</h2>
               <Grid>{popular.data.popular.slice(0, 18).map((s) => <ShowCard key={s.id} show={s} />)}</Grid>
               <p className="mt-5 text-sm text-muted-foreground">Search above to find movies and more TV shows.</p>
             </>
@@ -136,13 +136,13 @@ function CatalogCard({ item }: { item: CatalogResult }) {
 
   return (
     <Link to="/movie/$id" params={{ id: String(item.id) }} className="group block w-full min-w-0">
-      <div className="poster-card relative aspect-[2/3] overflow-hidden rounded-2xl bg-muted shadow-card ring-1 ring-white/10 md:group-hover:-translate-y-1.5">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-muted shadow-card ring-1 ring-border transition duration-300 group-hover:ring-primary/60">
         {src ? <img src={src} alt={item.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
           : <div className="flex h-full items-center justify-center p-3 text-center text-xs text-muted-foreground">{item.name}</div>}
-        <div className="glass-chip absolute left-2 top-2 flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold">
+        <div className="absolute left-2 top-2 flex items-center gap-1 rounded-md bg-background/85 px-1.5 py-1 text-[11px] backdrop-blur">
           <Film className="h-3 w-3" /> Movie
         </div>
-        <div className="glass-chip absolute right-2 top-2 rounded-full px-2 py-1 text-[11px] font-semibold">
+        <div className="absolute right-2 top-2 rounded-md bg-background/85 px-1.5 py-0.5 text-[11px] backdrop-blur">
           ★ {item.vote_average ? item.vote_average.toFixed(1) : "N/A"}
         </div>
       </div>
@@ -154,5 +154,5 @@ function CatalogCard({ item }: { item: CatalogResult }) {
 }
 
 function Grid({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6 [&>a]:w-full">{children}</div>;
+  return <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 [&>a]:w-full">{children}</div>;
 }
