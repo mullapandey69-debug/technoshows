@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/ui-kit";
-import { ChristmasDecor, ChristmasScene } from "@/components/christmas";
+import { Snowfall } from "@/components/christmas";
 import { SEASON_ACTIVE } from "@/lib/season";
 
 function NotFoundComponent() {
@@ -95,12 +95,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        {SEASON_ACTIVE && <ChristmasDecor />}
+        {SEASON_ACTIVE && <Snowfall />}
         <Header />
         <main className="min-h-screen">
           <Outlet />
         </main>
-        {SEASON_ACTIVE && <ChristmasScene />}
         <footer className="mt-24 border-t border-white/10 px-4 py-10 text-center text-xs leading-relaxed text-muted-foreground md:px-10">
           <p className="font-display text-sm font-semibold text-foreground/90">Techno<span className="text-primary">Shows</span></p>
           <p className="mx-auto mt-2 max-w-xl">Show data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
