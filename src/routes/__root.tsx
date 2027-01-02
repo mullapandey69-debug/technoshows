@@ -14,8 +14,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Header } from "@/components/ui-kit";
-import { Snowfall } from "@/components/christmas";
-import { SEASON_ACTIVE } from "@/lib/season";
 
 function NotFoundComponent() {
   return (
@@ -78,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={SEASON_ACTIVE ? "dark xmas" : "dark"}>
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>
@@ -95,7 +93,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        {SEASON_ACTIVE && <Snowfall />}
         <Header />
         <main className="min-h-screen">
           <Outlet />
