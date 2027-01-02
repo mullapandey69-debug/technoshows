@@ -60,7 +60,7 @@
   --player: oklch(0 0 0);
   --gradient-hero: linear-gradient(90deg, oklch(0.13 0.004 285) 0%, oklch(0.13 0.004 285 / 85%) 35%, transparent 75%),
     linear-gradient(0deg, oklch(0.13 0.004 285) 0%, transparent 45%);
-  --gradient-page: radial-gradient(1200px 600px at 50% -10%, oklch(0.22 0.03 25 / 35%), transparent 70%);
+  --gradient-page: radial-gradient(1200px 650px at 50% -10%, oklch(0.62 0.16 25 / 25%), transparent 72%);
   --shadow-card: 0 20px 40px -20px oklch(0 0 0 / 80%);
   --shadow-glow: 0 0 0 1px oklch(0.6 0.23 25 / 40%), 0 10px 40px -10px oklch(0.6 0.23 25 / 50%);
 }
